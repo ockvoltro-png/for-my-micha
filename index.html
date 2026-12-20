@@ -1,57 +1,71 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>For My Love</title>
-  <link rel="stylesheet" href="style.css">
-</head>
-<body class="theme-mymelody">
-
-  <!-- Background Music -->
-  <audio id="bgMusic" loop>
-    <source src="paraluman.mp3" type="audio/mpeg">
-  </audio>
-
-  <!-- PASSWORD GATE (Only you and her) -->
-  <div id="lockScreen" class="screen active">
-    <div class="card">
-      <div class="char-icon">🎀</div>
-      <h2>Secret Access Only</h2>
-      <p>Enter our special password to open your gift:</p>
-      <input type="password" id="passInput" placeholder="Password...">
-      <button onclick="checkPassword()">Unlock</button>
-      <p id="passError" class="error"></p>
-    </div>
-  </div>
-
-  <!-- PART 1: INTERACTIVE QUIZ -->
-  <div id="quizScreen" class="screen">
-    <div class="card">
-      <button class="edit-btn" onclick="toggleEditMode()">⚙️ Edit Theme</button>
-      <div id="editPanel" class="hidden">
-        <p>Choose Theme:</p>
-        <button onclick="setTheme('theme-mymelody')">My Melody</button>
-        <button onclick="setTheme('theme-kuromi')">Kuromi</button>
-        <button onclick="setTheme('theme-cinnamoroll')">Cinnamoroll</button>
-      </div>
-
-      <h2 id="questionTitle">Question 1</h2>
-      <p id="questionText"></p>
-      <div id="optionsContainer"></div>
-      <p id="quizComment" class="comment"></p>
-      <button id="nextBtn" class="hidden" onclick="nextQuestion()">Next →</button>
-    </div>
-  </div>
-
-  <!-- PART 2: LOVE STORY ANIMATION & LETTER -->
+<!-- PART 2: CARTOON LOVE STORY ANIMATION & LETTER -->
   <div id="storyScreen" class="screen">
     <div class="scene">
-      <div class="hearts">💕 ✨ 🌸</div>
-      <div class="characters">
-        <div id="charBoy" class="character boy">👦</div>
-        <div id="charGirl" class="character girl">👧🎀</div>
-      </div>
+      <svg id="cartoonScene" viewBox="0 0 420 210" class="cartoon-svg" aria-label="Cartoon love story animation">
+        <!-- Sky & hills -->
+        <rect x="0" y="0" width="420" height="165" class="sky" />
+        <circle cx="345" cy="48" r="22" class="sun" />
+        <ellipse cx="90" cy="175" rx="150" ry="45" class="hill-back" />
+        <ellipse cx="320" cy="180" rx="170" ry="50" class="hill-front" />
+
+        <!-- Floating hearts -->
+        <g class="hearts-group">
+          <path class="heart h1" d="M210 72 C210 64, 198 64, 198 73 C198 81, 210 88, 210 92 C210 88, 222 81, 222 73 C222 64, 210 64, 210 72 Z" />
+          <path class="heart h2" d="M175 56 C175 50, 166 50, 166 57 C166 63, 175 68, 175 71 C175 68, 184 63, 184 57 C184 50, 175 50, 175 56 Z" />
+          <path class="heart h3" d="M248 52 C248 46, 239 46, 239 53 C239 59, 248 64, 248 67 C248 64, 257 59, 257 53 C257 46, 248 46, 248 52 Z" />
+        </g>
+
+        <!-- Boy character (walks right) -->
+        <g id="charBoy" class="cartoon-char boy-char">
+          <g class="body-bob">
+            <!-- Legs -->
+            <line x1="-8" y1="36" x2="-12" y2="58" class="limb leg-a" />
+            <line x1="8" y1="36" x2="12" y2="58" class="limb leg-b" />
+            <!-- Torso -->
+            <rect x="-15" y="6" width="30" height="32" rx="11" class="boy-shirt" />
+            <!-- Arms -->
+            <line x1="-15" y1="14" x2="-26" y2="30" class="limb arm-a" />
+            <line x1="15" y1="14" x2="26" y2="28" class="limb arm-b" />
+            <!-- Head -->
+            <circle cx="0" cy="-14" r="20" class="skin" />
+            <!-- Hair -->
+            <path d="M-20 -16 C-20 -36, 20 -36, 20 -16 C14 -24, -4 -23, -20 -16 Z" class="hair-dark" />
+            <!-- Face -->
+            <circle cx="-7" cy="-13" r="2.4" class="eye" />
+            <circle cx="7" cy="-13" r="2.4" class="eye" />
+            <path d="M-5 -5 Q0 1 5 -5" class="smile" />
+          </g>
+        </g>
+
+        <!-- Girl character (walks left, My Melody-inspired hood) -->
+        <g id="charGirl" class="cartoon-char girl-char">
+          <g class="body-bob">
+            <!-- Legs -->
+            <line x1="-7" y1="36" x2="-10" y2="58" class="limb leg-b" />
+            <line x1="7" y1="36" x2="10" y2="58" class="limb leg-a" />
+            <!-- Dress -->
+            <path d="M-16 8 L16 8 L23 39 L-23 39 Z" class="girl-dress" />
+            <!-- Arms -->
+            <line x1="-15" y1="14" x2="-25" y2="28" class="limb arm-b" />
+            <line x1="15" y1="14" x2="25" y2="30" class="limb arm-a" />
+            <!-- Hood ears -->
+            <ellipse cx="-14" cy="-35" rx="7" ry="16" transform="rotate(-12 -14 -35)" class="hood" />
+            <ellipse cx="14" cy="-35" rx="7" ry="16" transform="rotate(12 14 -35)" class="hood" />
+            <!-- Hood & face -->
+            <circle cx="0" cy="-14" r="22" class="hood" />
+            <circle cx="0" cy="-12" r="16" class="skin" />
+            <!-- Flower accent -->
+            <circle cx="15" cy="-25" r="5" class="bow" />
+            <circle cx="15" cy="-25" r="2" class="eye" />
+            <!-- Face -->
+            <circle cx="-6" cy="-12" r="2.3" class="eye" />
+            <circle cx="6" cy="-12" r="2.3" class="eye" />
+            <ellipse cx="-10" cy="-8" rx="3" ry="1.8" class="blush" />
+            <ellipse cx="10" cy="-8" rx="3" ry="1.8" class="blush" />
+            <path d="M-4 -5 Q0 0 4 -5" class="smile" />
+          </g>
+        </g>
+      </svg>
       <p id="storyCaption">Walking towards you...</p>
     </div>
 
@@ -67,7 +81,3 @@
       <button onclick="replayStory()">Replay</button>
     </div>
   </div>
-
-  <script src="script.js"></script>
-</body>
-</html>
