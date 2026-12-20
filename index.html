@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>For My Love</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="theme-mymelody">
+
+  <!-- Background Music -->
+  <audio id="bgMusic" loop>
+    <source src="paraluman.mp3" type="audio/mpeg">
+  </audio>
+
+  <!-- PASSWORD GATE (Only you and her) -->
+  <div id="lockScreen" class="screen active">
+    <div class="card">
+      <div class="char-icon">🎀</div>
+      <h2>Secret Access Only</h2>
+      <p>Enter our special password to open your gift:</p>
+      <input type="password" id="passInput" placeholder="Password...">
+      <button onclick="checkPassword()">Unlock</button>
+      <p id="passError" class="error"></p>
+    </div>
+  </div>
+
+  <!-- PART 1: INTERACTIVE QUIZ -->
+  <div id="quizScreen" class="screen">
+    <div class="card">
+      <button class="edit-btn" onclick="toggleEditMode()">⚙️ Edit Theme</button>
+      <div id="editPanel" class="hidden">
+        <p>Choose Theme:</p>
+        <button onclick="setTheme('theme-mymelody')">My Melody</button>
+        <button onclick="setTheme('theme-kuromi')">Kuromi</button>
+        <button onclick="setTheme('theme-cinnamoroll')">Cinnamoroll</button>
+      </div>
+
+      <h2 id="questionTitle">Question 1</h2>
+      <p id="questionText"></p>
+      <div id="optionsContainer"></div>
+      <p id="quizComment" class="comment"></p>
+      <button id="nextBtn" class="hidden" onclick="nextQuestion()">Next →</button>
+    </div>
+  </div>
+
+  <!-- PART 2: LOVE STORY ANIMATION & LETTER -->
+  <div id="storyScreen" class="screen">
+    <div class="scene">
+      <div class="hearts">💕 ✨ 🌸</div>
+      <div class="characters">
+        <div id="charBoy" class="character boy">👦</div>
+        <div id="charGirl" class="character girl">👧🎀</div>
+      </div>
+      <p id="storyCaption">Walking towards you...</p>
+    </div>
+
+    <!-- Letter Paper that smoothly appears -->
+    <div id="letterPaper" class="paper">
+      <h3>My Dearest Love,</h3>
+      <p id="letterBody">
+        Happy monthsary, baby! Even from afar, you are always my favorite person.
+        Thank you for being patient, sweet, and always making my days brighter.
+        I love you so much!
+      </p>
+      <p class="signature">Always yours,<br>Me 💕</p>
+      <button onclick="replayStory()">Replay</button>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
